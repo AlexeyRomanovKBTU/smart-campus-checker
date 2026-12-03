@@ -49,7 +49,7 @@ export function checkAvailability(
   if (end - start > MAX_BOOKING_MINUTES) {
     return {
       available: false,
-      reason: `Bookings cannot exceed ${MAX_BOOKING_MINUTES} minutes. Your selection is ${end - start} minutes.`,
+      reason: `Bookings cannot exceed ${MAX_BOOKING_MINUTES} minutes. Your selection is ${end - start} minutes. Please shorten it by ${end - start - MAX_BOOKING_MINUTES} minute${end - start - MAX_BOOKING_MINUTES === 1 ? '' : 's'}.`,
     };
   }
 
