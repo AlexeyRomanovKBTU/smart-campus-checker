@@ -1,4 +1,4 @@
-\# Smart Campus Room Availability Checker
+﻿# Smart Campus Room Availability Checker
 
 
 
@@ -8,7 +8,7 @@ React + TypeScript + Vite. Fictional data only: no login, database or real perso
 
 
 
-\## Setup
+## Setup
 
 ```
 
@@ -18,7 +18,7 @@ npm install
 
 
 
-\## Run
+## Run
 
 ```
 
@@ -28,7 +28,7 @@ npm run dev
 
 
 
-\## Checks
+## Checks
 
 ```
 
@@ -48,23 +48,23 @@ On Windows PowerShell, use `npm.cmd` instead of `npm` if scripts are blocked.
 
 
 
-\## Acceptance criteria
+## Acceptance criteria
 
-\- AC1: start time is in the future.
+- AC1: start time is in the future.
 
-\- AC2: duration is > 0 and <= 120 minutes.
+- AC2: duration is > 0 and <= 120 minutes.
 
-\- AC3: overlapping bookings are unavailable (touching endpoints allowed).
+- AC3: overlapping bookings are unavailable (touching endpoints allowed).
 
-\- AC4: blocked room is unavailable.
+- AC4: blocked room is unavailable.
 
-\- AC5: result is clear; bookings remain unchanged.
+- AC5: result is clear; bookings remain unchanged.
 
-\- AC6: invalid inputs show understandable feedback.
+- AC6: invalid inputs show understandable feedback.
 
 
 
-\## Workflow
+## Workflow
 
 Work on a branch, open a pull request into `main`, and merge only after review and passing checks.
 

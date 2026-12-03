@@ -46,10 +46,12 @@ export function checkAvailability(
   }
 
   // AC2: max 120 minutes
-  if (end - start > MAX_BOOKING_MINUTES) {
+  const duration = end - start;
+  if (duration > MAX_BOOKING_MINUTES) {
+    const excess = duration - MAX_BOOKING_MINUTES;
     return {
       available: false,
-      reason: `Bookings cannot exceed ${MAX_BOOKING_MINUTES} minutes. Your selection is ${end - start} minutes.`,
+      reason: `Bookings cannot exceed ${MAX_BOOKING_MINUTES} minutes. Your selection is ${duration} minutes. Please shorten it by ${excess} minute${excess === 1 ? '' : 's'}.`,
     };
   }
 

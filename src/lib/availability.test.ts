@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { checkAvailability, toInterval } from '@/lib/availability';
+import { getReasonCode } from '@/lib/explain';
 import { MAX_BOOKING_MINUTES } from '@/data';
 import type { Booking, Interval, Room } from '@/types';
 
@@ -124,8 +125,24 @@ describe('checkAvailability', () => {
     it('T07: 121 minutes is rejected (720–841)', () => {
       expect(decide(interval(720, 841))).toEqual({
         available: false,
-        reason: `Bookings cannot exceed ${MAX_BOOKING_MINUTES} minutes. Your selection is 121 minutes.`,
+        reason: `Bookings cannot exceed ${MAX_BOOKING_MINUTES} minutes. Your selection is 121 minutes. Please shorten it by 1 minute.`,
       });
+    });
+
+    // Issue #2: regression tests for the new duration message
+    it('T23: 125 minutes is rejected with a plural shorten hint (720–845)', () => {
+      expect(decide(interval(720, 845))).toEqual({
+        available: false,
+        reason: `Bookings cannot exceed ${MAX_BOOKING_MINUTES} minutes. Your selection is 125 minutes. Please shorten it by 5 minutes.`,
+      });
+    });
+
+    it('T24: the 121-minute message still maps to reason code TOO_LONG', () => {
+      expect(getReasonCode(decide(interval(720, 841)))).toBe('TOO_LONG');
+    });
+
+    it('T25: the 125-minute (plural) message also maps to TOO_LONG', () => {
+      expect(getReasonCode(decide(interval(720, 845)))).toBe('TOO_LONG');
     });
   });
 
