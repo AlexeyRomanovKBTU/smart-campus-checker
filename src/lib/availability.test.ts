@@ -129,7 +129,6 @@ describe('checkAvailability', () => {
       });
     });
 
-
     // Issue #2: regression tests for the new duration message
     it('T23: 125 minutes is rejected with a plural shorten hint (720–845)', () => {
       expect(decide(interval(720, 845))).toEqual({
@@ -140,6 +139,10 @@ describe('checkAvailability', () => {
 
     it('T24: the 121-minute message still maps to reason code TOO_LONG', () => {
       expect(getReasonCode(decide(interval(720, 841)))).toBe('TOO_LONG');
+    });
+
+    it('T25: the 125-minute (plural) message also maps to TOO_LONG', () => {
+      expect(getReasonCode(decide(interval(720, 845)))).toBe('TOO_LONG');
     });
   });
 
